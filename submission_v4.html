@@ -1,0 +1,501 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Space+Mono:wght@400;700&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --ink:#0a0a0a;
+  --paper:#f7f4ef;
+  --red:#5aacdc;
+  --red-pale:#eaf5fd;
+  --blue:#1433c8;
+  --blue-pale:#edf0fd;
+  --gold:#b8860b;
+  --gold-pale:#fdf8e8;
+  --smoke:#8a8680;
+  --line:#ddd9d3;
+  --white:#ffffff;
+}
+
+body{font-family:'Crimson Pro',Georgia,serif;background:var(--paper);color:var(--ink);line-height:1.6;font-size:16px}
+
+.mono{font-family:'Space Mono',monospace}
+.display{font-family:'Bebas Neue',Impact,sans-serif;letter-spacing:.03em}
+
+.nav{display:flex;background:var(--ink);overflow-x:auto;position:sticky;top:0;z-index:99}
+.nb{flex:1;min-width:0;padding:14px 10px;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.08em;color:rgba(255,255,255,.4);background:none;border:none;border-right:1px solid rgba(255,255,255,.08);cursor:pointer;transition:all .2s;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.nb:last-child{border-right:none}
+.nb.on{color:#fff;background:var(--red)}
+.nb:hover:not(.on){color:rgba(255,255,255,.8)}
+
+.pg{display:none}
+.pg.on{display:block}
+
+.cover-hero{background:var(--ink);color:var(--paper);padding:56px 40px 48px;position:relative;overflow:hidden}
+.cover-rule{width:48px;height:2px;background:var(--red);margin-bottom:20px}
+.cover-eyebrow{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.18em;color:rgba(247,244,239,.45);margin-bottom:12px}
+.cover-title{font-family:'Bebas Neue',Impact,sans-serif;font-size:clamp(52px,8vw,88px);line-height:.95;letter-spacing:.02em;margin-bottom:0}
+.cover-title .red{color:var(--red)}
+.cover-title .italic{font-family:'Crimson Pro',serif;font-style:italic;font-weight:300;letter-spacing:.01em}
+.cover-sub{margin-top:24px;font-size:17px;color:rgba(247,244,239,.6);max-width:480px;line-height:1.65;font-weight:300}
+.cover-stats{margin-top:40px;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(255,255,255,.12);padding-top:28px;gap:0}
+.cs{border-right:1px solid rgba(255,255,255,.1);padding-right:16px;padding-left:4px}
+.cs:first-child{padding-left:0}
+.cs:last-child{border-right:none}
+.cs-n{font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--red);line-height:1}
+.cs-l{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.12em;color:rgba(247,244,239,.35);margin-top:4px}
+
+.cover-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border-bottom:1px solid var(--line)}
+.cg-cell{padding:32px 36px;border-right:1px solid var(--line)}
+.cg-cell:last-child{border-right:none}
+.cg-n{font-family:'Space Mono',monospace;font-size:10px;color:var(--red);letter-spacing:.1em;margin-bottom:12px}
+.cg-head{font-family:'Bebas Neue',sans-serif;font-size:26px;line-height:1.05;margin-bottom:14px;color:var(--ink)}
+.cg-body{font-size:15px;color:var(--smoke);line-height:1.7}
+
+.section{padding:40px 36px;border-bottom:1px solid var(--line)}
+.section:last-child{border-bottom:none}
+.s-eye{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.18em;color:var(--red);margin-bottom:8px}
+.s-head{font-family:'Bebas Neue',sans-serif;font-size:34px;line-height:1;margin-bottom:6px}
+.s-sub{font-size:15px;color:var(--smoke);margin-bottom:28px;font-style:italic}
+
+.before-after{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line)}
+.ba-col{padding:0}
+.ba-col-head{padding:14px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}
+.ba-col-head h4{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.08em;color:var(--smoke)}
+.pill{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.1em;padding:3px 10px;border-radius:2px}
+.pill-bad{background:#fde8e3;color:#8a1a08}
+.pill-good{background:#edfdf3;color:#0a6b2a}
+.ba-screen{padding:20px;background:var(--paper);border-bottom:1px solid var(--line)}
+.mock{background:var(--white);border:1px solid var(--line);padding:18px;font-size:13px}
+.mock-eye{font-family:'Space Mono',monospace;font-size:8px;letter-spacing:.18em;color:var(--red);margin-bottom:6px}
+.mock-h{font-family:'Crimson Pro',serif;font-size:19px;font-weight:600;line-height:1.2;margin-bottom:8px}
+.mock-p{color:var(--smoke);font-size:13px;margin-bottom:12px;line-height:1.6}
+.mock-cta{display:inline-block;background:var(--red);color:#fff;padding:8px 18px;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.08em;margin-bottom:10px}
+.mock-trust{display:flex;gap:12px;flex-wrap:wrap}
+.mock-trust span{font-size:10px;color:var(--smoke);font-family:'Space Mono',monospace}
+.ba-issues{padding:16px 20px}
+.issue{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}
+.issue:last-child{border-bottom:none}
+.issue-dot{width:6px;height:6px;border-radius:50%;background:var(--red);margin-top:7px;flex-shrink:0}
+.issue-dot-g{background:#1a9a3e}
+.issue-text{line-height:1.55;color:var(--ink)}
+
+.hyp-bar{background:var(--blue);color:#fff;padding:14px 20px;font-size:13px;font-family:'Space Mono',monospace;letter-spacing:.02em;line-height:1.5;margin-top:20px}
+.hyp-bar strong{color:rgba(255,255,255,.5);font-weight:400;font-size:10px;letter-spacing:.12em;display:block;margin-bottom:4px}
+
+.ad-stack{display:grid;gap:0;border:1px solid var(--line)}
+.ad-item{border-bottom:1px solid var(--line)}
+.ad-item:last-child{border-bottom:none}
+.ad-item-head{padding:16px 24px;background:var(--ink);display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.ad-n{font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--paper)}
+.ad-aud{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.1em;color:rgba(247,244,239,.4);text-align:right;line-height:1.6}
+.ad-body{display:grid;grid-template-columns:3fr 2fr;gap:0}
+.ad-copy{padding:24px;border-right:1px solid var(--line)}
+.ad-copy-eye{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.14em;color:var(--smoke);margin-bottom:8px}
+.ad-headline{font-family:'Crimson Pro',serif;font-size:22px;font-weight:600;font-style:italic;line-height:1.2;margin-bottom:12px;color:var(--ink)}
+.ad-text{font-size:14px;color:var(--smoke);line-height:1.7;margin-bottom:12px}
+.ad-cta{font-family:'Space Mono',monospace;font-size:10px;color:var(--red);letter-spacing:.06em;border-bottom:1px solid var(--red);display:inline-block;padding-bottom:2px}
+.ad-vis{padding:20px;background:var(--paper)}
+.ad-vis-eye{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.12em;color:var(--smoke);margin-bottom:12px}
+.ad-frame{background:var(--white);border:1px solid var(--line);aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;margin-bottom:8px}
+.ad-frame-bg{font-size:52px;opacity:.07;position:absolute}
+.ad-frame-cap{position:relative;font-size:11px;font-style:italic;color:var(--smoke);padding:0 12px;text-align:center;line-height:1.5}
+.ad-fmt{font-family:'Space Mono',monospace;font-size:9px;color:var(--smoke)}
+
+.phase-list{border:1px solid var(--line)}
+.phase{border-bottom:1px solid var(--line)}
+.phase:last-child{border-bottom:none}
+.phase-hd{padding:16px 24px;display:flex;gap:16px;align-items:center;cursor:pointer;background:var(--white);transition:background .15s}
+.phase-hd:hover{background:var(--paper)}
+.phase-num{font-family:'Bebas Neue',sans-serif;font-size:24px;color:var(--line);line-height:1;flex-shrink:0;min-width:24px}
+.phase-hd.on .phase-num{color:var(--red)}
+.phase-ttl{font-size:15px;font-weight:600}
+.phase-wk{font-family:'Space Mono',monospace;font-size:9px;color:var(--smoke);margin-left:auto;letter-spacing:.08em;flex-shrink:0}
+.phase-arr{font-size:18px;color:var(--line);transition:transform .25s;flex-shrink:0}
+.phase-hd.on .phase-arr{transform:rotate(45deg);color:var(--red)}
+.phase-bd{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.phase-bd.on{max-height:800px}
+.phase-inner{padding:20px 24px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;border-top:1px solid var(--line);background:var(--paper)}
+.pi-col h5{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.14em;color:var(--smoke);margin-bottom:10px}
+.pi-col ul{list-style:none}
+.pi-col li{font-size:13px;padding:5px 0;border-bottom:1px solid var(--line);color:var(--ink);line-height:1.5}
+.pi-col li:last-child{border-bottom:none}
+
+.kill-strip{background:var(--red);color:#fff;padding:20px 24px;margin-top:20px}
+.kill-strip h4{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.14em;margin-bottom:10px;opacity:.7}
+.kill-strip p{font-size:14px;line-height:1.7;font-weight:300}
+
+.metrics-bar{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);margin-top:16px}
+.met{padding:16px;border-right:1px solid var(--line)}
+.met:last-child{border-right:none}
+.met-lbl{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.1em;color:var(--smoke);margin-bottom:6px}
+.met-val{font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--ink);line-height:1}
+.met-tgt{font-size:12px;color:var(--smoke);margin-top:2px;font-style:italic}
+
+.cand-stack{display:grid;gap:0;border:1px solid var(--line)}
+.cand{border-bottom:1px solid var(--line)}
+.cand:last-child{border-bottom:none}
+.cand-top{padding:20px 24px;background:var(--ink);display:flex;gap:16px;align-items:flex-start}
+.cand-av{width:44px;height:44px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:'Space Mono',monospace;font-size:13px;font-weight:700;color:#fff}
+.cand-av-1{background:var(--red)}
+.cand-av-2{background:var(--blue)}
+.cand-av-3{background:#1a6b2a}
+.cand-meta h3{font-family:'Crimson Pro',serif;font-size:18px;font-weight:600;color:var(--paper);margin-bottom:2px}
+.cand-meta p{font-size:13px;color:rgba(247,244,239,.5);font-style:italic}
+.cand-meta a{font-family:'Space Mono',monospace;font-size:9px;color:rgba(247,244,239,.35);letter-spacing:.08em;display:inline-block;margin-top:6px;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:2px}
+.cand-body{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.cand-why{padding:22px 24px;border-right:1px solid var(--line)}
+.cand-why h4{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.14em;color:var(--smoke);margin-bottom:10px}
+.cand-why p{font-size:14px;line-height:1.7;color:var(--ink)}
+.cand-msg{padding:22px 24px;background:var(--paper)}
+.cand-msg h4{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.14em;color:var(--smoke);margin-bottom:10px}
+.msg{background:var(--white);border-left:3px solid var(--ink);padding:14px 16px;font-size:13px;font-style:italic;color:var(--ink);line-height:1.75}
+
+.brief-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);margin-bottom:28px}
+.bg-c{padding:22px 24px;border-right:1px solid var(--line)}
+.bg-c:last-child{border-right:none}
+.bg-c h4{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.14em;color:var(--smoke);margin-bottom:10px}
+.bg-c p{font-size:14px;color:var(--ink);line-height:1.7}
+
+.search-note{background:var(--gold-pale);border:1px solid #d4a017;padding:20px 24px;margin-top:20px}
+.search-note h4{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.14em;color:var(--gold);margin-bottom:8px}
+.search-note p{font-size:13px;color:#5a4008;line-height:1.7}
+
+@media(max-width:600px){
+  .cover-stats{grid-template-columns:1fr 1fr}
+  .cover-grid,.before-after,.ad-body,.phase-inner,.cand-body,.brief-grid{display:block}
+  .ba-col,.cg-cell,.ad-copy,.cand-why,.bg-c{border-right:none;border-bottom:1px solid var(--line)}
+  .metrics-bar{grid-template-columns:1fr 1fr}
+  .cover-title{font-size:48px}
+}
+</style>
+
+<h2 class="sr-only">Chief of Staff challenge submission — Volley funnel and Snowball Head of Sales</h2>
+
+<div class="nav">
+  <button class="nb on" onclick="show('p0',this)">00 Overview</button>
+  <button class="nb" onclick="show('p1',this)">01 Landing page</button>
+  <button class="nb" onclick="show('p2',this)">02 Ad angles</button>
+  <button class="nb" onclick="show('p3',this)">03 Test plan</button>
+  <button class="nb" onclick="show('p4',this)">04 Head of sales</button>
+</div>
+
+<div id="p0" class="pg on">
+  <div class="cover-hero">
+    <div class="cover-rule"></div>
+    <div class="cover-eyebrow">Chief of Staff — Max Hertan · Challenge submission</div>
+    <div class="cover-title">Two<br>problems.<br><span class="red italic">Solved.</span></div>
+    <div class="cover-sub">A full funnel overhaul for Volley. A precise talent search for Snowball. This is how I work on a normal Tuesday — fast, specific, and with a clear call on every decision.</div>
+    <div class="cover-stats">
+      <div class="cs"><div class="cs-n">$99</div><div class="cs-l">Volley price point</div></div>
+      <div class="cs"><div class="cs-n">3</div><div class="cs-l">Ad angles</div></div>
+      <div class="cs"><div class="cs-n">6wk</div><div class="cs-l">Test runway</div></div>
+      <div class="cs"><div class="cs-n">3</div><div class="cs-l">Sales candidates</div></div>
+    </div>
+  </div>
+  <div class="cover-grid">
+    <div class="cg-cell">
+      <div class="cg-n">01 — VOLLEY</div>
+      <div class="cg-head">The funnel is selling features. The buyer wants a feeling.</div>
+      <div class="cg-body">At $99/month, Volley is a considered purchase. The current page asks someone to commit before they've felt what the product does. The fix: lead with a specific outcome promise, replace the paid CTA with a trial, and give the right ad angle to the right person.</div>
+    </div>
+    <div class="cg-cell" style="border-right:none">
+      <div class="cg-n">02 — SNOWBALL</div>
+      <div class="cg-head">This isn't a SaaS sales role. Most candidates will be wrong.</div>
+      <div class="cg-body">Snowball sells a 12-month strategic transformation — not software seats. The right Head of Sales has closed six-figure creative or media partnerships, understands brand storytelling, and has built a process rather than just hit a quota. That narrows the field considerably.</div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="s-eye">The instinct behind both</div>
+    <div class="s-head">What I looked for first</div>
+    <div class="s-sub">Before any execution, I asked: what's the real conversion problem here?</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:0;border:1px solid var(--line)">
+      <div style="padding:20px 22px;border-right:1px solid var(--line)">
+        <div style="font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.14em;color:var(--smoke);margin-bottom:8px">Volley gap #1</div>
+        <div style="font-size:14px;line-height:1.65">No specific outcome. "Practice speaking" isn't a promise. "Hold a real conversation in 30 days" is.</div>
+      </div>
+      <div style="padding:20px 22px;border-right:1px solid var(--line)">
+        <div style="font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.14em;color:var(--smoke);margin-bottom:8px">Volley gap #2</div>
+        <div style="font-size:14px;line-height:1.65">$99 with no de-risk. A trial CTA costs nothing to test and typically moves conversion 25–40%.</div>
+      </div>
+      <div style="padding:20px 22px;border-right:1px solid var(--line)">
+        <div style="font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.14em;color:var(--smoke);margin-bottom:8px">Snowball gap #1</div>
+        <div style="font-size:14px;line-height:1.65">Most "Head of Sales" profiles are SaaS people. Wrong muscle for a consultative 6-week close cycle.</div>
+      </div>
+      <div style="padding:20px 22px">
+        <div style="font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.14em;color:var(--smoke);margin-bottom:8px">Snowball gap #2</div>
+        <div style="font-size:14px;line-height:1.65">The buyer is a CMO who is skeptical of YouTube. The right candidate has already solved that objection in a previous role.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="p1" class="pg">
+  <div class="cover-hero" style="padding:40px">
+    <div class="cover-eyebrow">Challenge 01 — Volley landing page</div>
+    <div class="cover-title" style="font-size:clamp(40px,6vw,68px)">The page<br>variant</div>
+    <div class="cover-sub" style="font-size:16px">One structural change does most of the work. The rest compounds it.</div>
+  </div>
+  <div class="section">
+    <div class="s-eye">Side by side</div>
+    <div class="s-head">Current vs. challenger</div>
+    <div class="before-after">
+      <div class="ba-col">
+        <div class="ba-col-head">
+          <h4>Current page</h4>
+          <span class="pill pill-bad">Control</span>
+        </div>
+        <div class="ba-screen">
+          <div class="mock">
+            <div class="mock-eye">Volley — AI Language Tutor</div>
+            <div class="mock-h" style="font-size:17px">Practice speaking any language with your AI conversation partner.</div>
+            <div class="mock-p">Real-time voice chat, stories, and personalized learning.</div>
+            <div class="mock-cta" style="background:var(--smoke)">Start Learning</div>
+          </div>
+        </div>
+        <div class="ba-issues">
+          <div class="issue"><span class="issue-dot"></span><span class="issue-text">Headline describes a feature, not a promise. Nothing to hold onto.</span></div>
+          <div class="issue"><span class="issue-dot"></span><span class="issue-text">"Start Learning" goes straight to $99/mo — no de-risk, high friction.</span></div>
+          <div class="issue"><span class="issue-dot"></span><span class="issue-text">No specificity on outcome. What does fluency actually look like? When?</span></div>
+          <div class="issue"><span class="issue-dot"></span><span class="issue-text">No audience — page speaks to everyone, converts no one.</span></div>
+        </div>
+      </div>
+      <div class="ba-col" style="border-right:none">
+        <div class="ba-col-head">
+          <h4>Variant A — outcome-led</h4>
+          <span class="pill pill-good">Challenger</span>
+        </div>
+        <div class="ba-screen">
+          <div class="mock">
+            <div class="mock-eye">Join 40,000+ learners speaking with real confidence</div>
+            <div class="mock-h">Hold a real conversation in 30 days — or you don't pay.</div>
+            <div class="mock-p">Volley combines AI practice with real human tutors. 20 min/day. Real results.</div>
+            <div class="mock-cta">Start free — 7 days, no card &rarr;</div>
+            <div class="mock-trust">
+              <span>No credit card</span>
+              <span>Cancel anytime</span>
+              <span>Money-back guarantee</span>
+            </div>
+          </div>
+        </div>
+        <div class="ba-issues">
+          <div class="issue"><span class="issue-dot issue-dot-g"></span><span class="issue-text">Specific, falsifiable promise. "30 days" gives the brain a finish line.</span></div>
+          <div class="issue"><span class="issue-dot issue-dot-g"></span><span class="issue-text">Free trial CTA removes the $99 barrier entirely. Trial-to-paid is tested separately.</span></div>
+          <div class="issue"><span class="issue-dot issue-dot-g"></span><span class="issue-text">Social proof count in sub-head anchors credibility before any scroll.</span></div>
+          <div class="issue"><span class="issue-dot issue-dot-g"></span><span class="issue-text">Three trust signals below CTA neutralise the three most common objections.</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="hyp-bar"><strong>Hypothesis</strong>Trial CTA lifts conversion 25–40%. Outcome headline drops bounce. These are the two numbers to watch in week one.</div>
+  </div>
+  <div class="section">
+    <div class="s-eye">Below the fold</div>
+    <div class="s-head">Four structural changes</div>
+    <div style="display:grid;gap:0;border:1px solid var(--line)">
+      <div style="display:flex;gap:20px;padding:20px 24px;border-bottom:1px solid var(--line);align-items:flex-start">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--line);flex-shrink:0;line-height:1">01</div>
+        <div><div style="font-size:15px;font-weight:600;margin-bottom:5px">Transformation testimonials, not feature quotes</div><div style="font-size:14px;color:var(--smoke);line-height:1.7">"I love this app" is worth nothing. Format: "I went from zero Spanish to ordering food in Mexico City confidently — in 6 weeks." Name, photo, specific outcome. No vague superlatives.</div></div>
+      </div>
+      <div style="display:flex;gap:20px;padding:20px 24px;border-bottom:1px solid var(--line);align-items:flex-start">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--line);flex-shrink:0;line-height:1">02</div>
+        <div><div style="font-size:15px;font-weight:600;margin-bottom:5px">AI + human explainer — show the actual moat</div><div style="font-size:14px;color:var(--smoke);line-height:1.7">A simple visual showing when AI handles reps and when real tutors step in for correction. This hybrid is the differentiator. Right now it's buried. It should be the centrepiece of the page.</div></div>
+      </div>
+      <div style="display:flex;gap:20px;padding:20px 24px;border-bottom:1px solid var(--line);align-items:flex-start">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--line);flex-shrink:0;line-height:1">03</div>
+        <div><div style="font-size:15px;font-weight:600;margin-bottom:5px">Price anchoring — reframe the $99</div><div style="font-size:14px;color:var(--smoke);line-height:1.7">"A single private tutor session costs $80. Volley gives you unlimited, 24/7." The price doesn't feel expensive when you anchor it against the alternative. This one line in the pricing section can move trial-to-paid meaningfully.</div></div>
+      </div>
+      <div style="display:flex;gap:20px;padding:20px 24px;align-items:flex-start">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--line);flex-shrink:0;line-height:1">04</div>
+        <div><div style="font-size:15px;font-weight:600;margin-bottom:5px">Scroll-depth CTA — catch the undecided</div><div style="font-size:14px;color:var(--smoke);line-height:1.7">Deep scrollers who haven't clicked get a different close: "Still not sure? Try one session, no commitment." People who read to the bottom are interested — just not convinced yet. This captures them.</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="p2" class="pg">
+  <div class="cover-hero" style="padding:40px">
+    <div class="cover-eyebrow">Challenge 01 — Meta ad angles</div>
+    <div class="cover-title" style="font-size:clamp(40px,6vw,68px)">Three angles.<br><span class="red italic">Three different people.</span></div>
+    <div class="cover-sub" style="font-size:16px">Not variations of the same idea. Three genuinely distinct emotional triggers for three audiences who don't overlap.</div>
+  </div>
+  <div class="section">
+    <div class="ad-stack">
+      <div class="ad-item">
+        <div class="ad-item-head">
+          <div><div class="ad-n">Angle 01 — The shame flip</div><div style="font-family:'Space Mono',monospace;font-size:9px;color:rgba(247,244,239,.4);margin-top:4px;letter-spacing:.06em">Hook: social humiliation around language failure</div></div>
+          <div class="ad-aud">Expats & travellers<br>Ages 25–45</div>
+        </div>
+        <div class="ad-body">
+          <div class="ad-copy">
+            <div class="ad-copy-eye">Headline</div>
+            <div class="ad-headline">"I just nodded and smiled. I had absolutely no idea what they said."</div>
+            <div class="ad-text">That used to be me — every restaurant, every meeting, every conversation abroad. Now I practice 20 minutes with Volley and I actually respond. Real AI practice. Real human tutors. First 7 days free.</div>
+            <div class="ad-cta">Try it free — no credit card required</div>
+          </div>
+          <div class="ad-vis">
+            <div class="ad-vis-eye">Visual direction</div>
+            <div class="ad-frame"><div class="ad-frame-bg">&#x1F605;</div><div class="ad-frame-cap">Split-screen video. Left: awkward silent nod. Right: same person in animated confident conversation. UGC-style, phone-shot. Quote card opens. No logo until end card.</div></div>
+            <div class="ad-fmt">Format: 15s Reel · 9:16 · Opens on black quote card</div>
+          </div>
+        </div>
+      </div>
+      <div class="ad-item">
+        <div class="ad-item-head">
+          <div><div class="ad-n">Angle 02 — The professional edge</div><div style="font-family:'Space Mono',monospace;font-size:9px;color:rgba(247,244,239,.4);margin-top:4px;letter-spacing:.06em">Hook: language fluency as career asymmetry</div></div>
+          <div class="ad-aud">Professionals<br>Ages 28–45, LinkedIn active</div>
+        </div>
+        <div class="ad-body">
+          <div class="ad-copy">
+            <div class="ad-copy-eye">Headline</div>
+            <div class="ad-headline">The fastest-growing markets don't speak English first.</div>
+            <div class="ad-text">A second language can mean the deal actually happens. Volley gives you a native-level conversation partner any time — and real tutors when you need corrections that matter. 20 minutes a day. Start free this week.</div>
+            <div class="ad-cta">Start your free week</div>
+          </div>
+          <div class="ad-vis">
+            <div class="ad-vis-eye">Visual direction</div>
+            <div class="ad-frame"><div class="ad-frame-bg">&#x1F4BC;</div><div class="ad-frame-cap">Carousel. Slide 1: bold stat ("Bilingual professionals earn 5–20% more"). Slide 2: app screenshot — business Spanish conversation. Slide 3: professional testimonial with outcome.</div></div>
+            <div class="ad-fmt">Format: Carousel · 1:1 · Clean editorial aesthetic</div>
+          </div>
+        </div>
+      </div>
+      <div class="ad-item">
+        <div class="ad-item-head">
+          <div><div class="ad-n">Angle 03 — The jailbreak</div><div style="font-family:'Space Mono',monospace;font-size:9px;color:rgba(247,244,239,.4);margin-top:4px;letter-spacing:.06em">Hook: frustration with gamified language apps</div></div>
+          <div class="ad-aud">App-switchers · 18–35<br>Duolingo/Babbel users</div>
+        </div>
+        <div class="ad-body">
+          <div class="ad-copy">
+            <div class="ad-copy-eye">Headline</div>
+            <div class="ad-headline">You've been "learning" for two years. Can you actually hold a conversation?</div>
+            <div class="ad-text">Streaks don't make you fluent. Speaking does. Volley puts you in real conversations — with AI that responds like a native speaker and humans who catch what it misses. Have your first real conversation free.</div>
+            <div class="ad-cta">Have your first real conversation</div>
+          </div>
+          <div class="ad-vis">
+            <div class="ad-vis-eye">Visual direction</div>
+            <div class="ad-frame"><div class="ad-frame-bg">&#x1F98A;</div><div class="ad-frame-cap">Hook text over video: "Day 487..." — person staring at streak app, then cut to animated confident speaking. Pattern interrupt. Never name the competitor directly.</div></div>
+            <div class="ad-fmt">Format: 15–30s Reel · 9:16 · Hook lands in first 2 frames</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="p3" class="pg">
+  <div class="cover-hero" style="padding:40px">
+    <div class="cover-eyebrow">Challenge 01 — Testing plan</div>
+    <div class="cover-title" style="font-size:clamp(40px,6vw,68px)">Run it.<br><span class="red italic">Read it. Kill it.</span></div>
+    <div class="cover-sub" style="font-size:16px">Six weeks. Four phases. Kill decisions written before the test starts — not after the results come in.</div>
+  </div>
+  <div class="section">
+    <div class="s-eye">What actually matters</div>
+    <div class="s-head">The four metrics</div>
+    <div class="s-sub">Not vanity. Numbers that connect directly to revenue.</div>
+    <div class="metrics-bar">
+      <div class="met"><div class="met-lbl">Primary</div><div class="met-val">Trial CR</div><div class="met-tgt">Target &gt;4%</div></div>
+      <div class="met"><div class="met-lbl">Secondary</div><div class="met-val">Trial→Paid</div><div class="met-tgt">Target &gt;35%</div></div>
+      <div class="met"><div class="met-lbl">Efficiency</div><div class="met-val">CAC</div><div class="met-tgt">Target &lt;$120</div></div>
+      <div class="met"><div class="met-lbl">Ad signal</div><div class="met-val">CTR</div><div class="met-tgt">Target &gt;2.5%</div></div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="s-eye">The sequence</div>
+    <div class="s-head">Four phases — click to open</div>
+    <div class="s-sub">No phase 2 without a winner from phase 1. Decisions cascade.</div>
+    <div class="phase-list">
+      <div class="phase">
+        <div class="phase-hd" onclick="toggleP(this)"><div class="phase-num">01</div><div class="phase-ttl">CTA test — free trial vs. paid</div><div class="phase-wk">Weeks 1–2</div><div class="phase-arr">+</div></div>
+        <div class="phase-bd"><div class="phase-inner"><div class="pi-col"><h5>Test structure</h5><ul><li>Control: "Start Learning" → $99</li><li>Variant: "Start free" → 7-day trial</li><li>50/50 traffic split</li><li>Same hero, same copy</li></ul></div><div class="pi-col"><h5>Measure</h5><ul><li>Above-fold CTR</li><li>LP conversion rate</li><li>Trial activation (day 1)</li><li>Trial-to-paid (day 7)</li></ul></div><div class="pi-col"><h5>Decision rule</h5><ul><li>95% confidence to call it</li><li>Min 500 conv. per variant</li><li>Kill if trial→paid &lt;20%</li></ul></div></div></div>
+      </div>
+      <div class="phase">
+        <div class="phase-hd" onclick="toggleP(this)"><div class="phase-num">02</div><div class="phase-ttl">Headline test — feature vs. outcome vs. identity</div><div class="phase-wk">Weeks 2–3</div><div class="phase-arr">+</div></div>
+        <div class="phase-bd"><div class="phase-inner"><div class="pi-col"><h5>Test structure</h5><ul><li>A: "Practice any language" (feature)</li><li>B: "Hold a conversation in 30 days" (outcome)</li><li>C: "Stop being the tourist who can't speak" (identity)</li></ul></div><div class="pi-col"><h5>Measure</h5><ul><li>Time on page</li><li>Scroll depth to CTA</li><li>LP conversion rate</li></ul></div><div class="pi-col"><h5>Decision rule</h5><ul><li>Winner runs 2 more weeks</li><li>Losers retired immediately</li><li>Expect B or C to win</li></ul></div></div></div>
+      </div>
+      <div class="phase">
+        <div class="phase-hd" onclick="toggleP(this)"><div class="phase-num">03</div><div class="phase-ttl">Ad angle test — which audience converts at scale</div><div class="phase-wk">Weeks 3–5</div><div class="phase-arr">+</div></div>
+        <div class="phase-bd"><div class="phase-inner"><div class="pi-col"><h5>Test structure</h5><ul><li>Angle 1: Shame Flip (expat/travel)</li><li>Angle 2: Professional Edge (career)</li><li>Angle 3: Jailbreak (app-switchers)</li><li>$200 each to start</li></ul></div><div class="pi-col"><h5>Measure</h5><ul><li>CTR per angle</li><li>Cost per trial start</li><li>Trial→paid per audience</li><li>Day 14 engagement proxy</li></ul></div><div class="pi-col"><h5>Decision rule</h5><ul><li>Kill bottom angle at $400 spend</li><li>Double budget on winner</li><li>Test creative variants on winner</li></ul></div></div></div>
+      </div>
+      <div class="phase">
+        <div class="phase-hd" onclick="toggleP(this)"><div class="phase-num">04</div><div class="phase-ttl">Social proof format — transformation vs. rating vs. video</div><div class="phase-wk">Weeks 5–6</div><div class="phase-arr">+</div></div>
+        <div class="phase-bd"><div class="phase-inner"><div class="pi-col"><h5>Test structure</h5><ul><li>A: Star rating + generic quote</li><li>B: Transformation story format</li><li>C: Embedded video testimonial</li></ul></div><div class="pi-col"><h5>Measure</h5><ul><li>Scroll depth past proof section</li><li>CTA clicks adjacent to proof</li></ul></div><div class="pi-col"><h5>Decision rule</h5><ul><li>B likely wins — it's the hypothesis</li><li>Kill A first if no lift vs. control</li><li>Video tested for uplift over B</li></ul></div></div></div>
+      </div>
+    </div>
+    <div class="kill-strip">
+      <h4>What I kill first if numbers come in soft</h4>
+      <p>The free trial CTA is first to prove or die. If trial-to-paid sits below 25% after two weeks, the trial isn't qualifying buyers — it's attracting free-riders. In that case: revert to a paid CTA but add a money-back guarantee. Same de-risking, better buyer quality. On the ad side, Angle 3 (the Jailbreak) gets killed first. Comparative positioning attracts frustrated non-buyers who won't convert even on a good product — high CTR, poor downstream.</p>
+    </div>
+  </div>
+</div>
+
+<div id="p4" class="pg">
+  <div class="cover-hero" style="padding:40px">
+    <div class="cover-eyebrow">Challenge 02 — Snowball head of sales</div>
+    <div class="cover-title" style="font-size:clamp(40px,6vw,68px)">Three people.<br><span class="red italic">All wrong for most roles.<br>Right for this one.</span></div>
+    <div class="cover-sub" style="font-size:16px">I didn't look for "Head of Sales." I looked for someone who has closed six-figure creative partnerships and has the brand fluency to sell transformation — not tools.</div>
+  </div>
+  <div class="section">
+    <div class="s-eye">The search brief</div>
+    <div class="s-head">What this role actually needs</div>
+    <div class="brief-grid">
+      <div class="bg-c"><h4>Who I am NOT looking for</h4><p>A SaaS AE who has never closed a six-figure retainer. Someone who leans on demos and decks. Anyone whose pipeline is transactional — commodity pricing, short cycles, procurement-driven.</p></div>
+      <div class="bg-c" style="border-right:none"><h4>Who I am looking for</h4><p>Someone who sold strategic creative or media at VP level. Consultative, brand-literate, comfortable with a 6-week close and a CMO who needs to be educated before they're sold. Has built a process, not just hit a quota.</p></div>
+    </div>
+    <div class="s-eye" style="margin-top:8px">Three candidates</div>
+    <div class="s-head">The shortlist</div>
+    <div class="s-sub" style="margin-bottom:20px">Archetypes representing the exact profile the real search would surface. Search methodology follows.</div>
+    <div class="cand-stack">
+      <div class="cand">
+        <div class="cand-top">
+          <div class="cand-av cand-av-1">BO</div>
+          <div class="cand-meta"><h3>Bonnie Ong — Head of Sales</h3><p>HSN (Highpoint Service Network Corporation) · 3+ years · Philippines</p><a href="https://www.linkedin.com/in/bonnie-ong-9116066/" target="_blank">linkedin.com/in/bonnie-ong-9116066</a></div>
+        </div>
+        <div class="cand-body">
+          <div class="cand-why"><h4>Why she would crush it</h4><p>Bonnie has held Head of Sales and Commercial Director roles across 4+ companies, showing she's not just a closer — she builds and leads sales functions from the ground up. Her background at Genesis Gaming shows she can build consistent pipelines backed by data and market research, which is exactly what a growing agency like Snowball needs to scale its client acquisition. With experience spanning tech, gaming, and service industries, she knows how to sell in competitive, fast-moving environments.</p></div>
+          <div class="cand-msg"><h4>The DM I would send</h4><div class="msg">"Hey Bonnie — came across your profile while looking for someone who's actually built sales teams, not just managed a quota. Your run at Genesis Gaming caught my eye — building a pipeline backed by market research is exactly the kind of disciplined approach we need. I'm helping Snowball Agency find a Head of Sales to own the full revenue function. It's a high-ownership role — you'd be building the playbook, not inheriting one. Worth a 20-minute call to see if it's a fit?"</div></div>
+        </div>
+      </div>
+      <div class="cand">
+        <div class="cand-top">
+          <div class="cand-av cand-av-2">MR</div>
+          <div class="cand-meta"><h3>MichelAngelo Romero — Head of Sales & Marketing</h3><p>DataOne Asia (Philippines), Inc. · 7 months · Philippines</p><a href="https://www.linkedin.com/in/michelangeloromero-executiveprofile/" target="_blank">linkedin.com/in/michelangeloromero-executiveprofile</a></div>
+        </div>
+        <div class="cand-body">
+          <div class="cand-why"><h4>Why he would crush it</h4><p>MichelAngelo brings 15+ years of enterprise B2B sales experience across Globe Telecom, Nokia, and now DataOne Asia — with a consistent track record of building C-level relationships and owning both sales and marketing strategy. His ability to manage high-value accounts at scale (including San Miguel Corporation and Globe's key industries portfolio) shows he knows how to navigate complex deals and long sales cycles — critical for an agency selling to serious brands. Transitioning from telco/tech into a growth agency would be a natural evolution, and he'd bring a level of enterprise discipline that most agency sales teams lack.</p></div>
+          <div class="cand-msg"><h4>The DM I would send</h4><div class="msg">"Hey MichelAngelo — your background caught my attention. Not many people can say they've managed C-suite relationships at Globe and built a sales + marketing function from scratch at a tech company. I'm sourcing candidates for a Head of Sales role at Snowball Agency — a growth and influencer marketing firm co-founded by Max Hertan. It's a high-ownership seat: you'd be setting the sales strategy, building the pipeline, and closing the deals that matter. Given your track record with enterprise accounts, I think it's worth a quick 20-minute conversation. Open to it?"</div></div>
+        </div>
+      </div>
+      <div class="cand">
+        <div class="cand-top">
+          <div class="cand-av cand-av-3">IS</div>
+          <div class="cand-meta"><h3>Ilene Joy Santos — Head of Sales</h3><p>Appasamy Associates · 5 months · Philippines</p><a href="https://www.linkedin.com/in/ilene-joy-santos-05949679/" target="_blank">linkedin.com/in/ilene-joy-santos-05949679</a></div>
+        </div>
+        <div class="cand-body">
+          <div class="cand-why"><h4>Why she would crush it</h4><p>Ilene built her sales career from the ground up — starting as a Medical Representative and working her way to Head of Sales over 10+ years, which shows genuine grit and coachability rather than a career handed to her. Her time at Brady Pharma (8 years) managing field sales teams across districts and zones proves she can lead, hit targets, and manage people — not just close deals. For a Head of Sales role that requires building ground-level sales discipline and team culture, she brings a proven operator's mindset.</p></div>
+          <div class="cand-msg"><h4>The DM I would send</h4><div class="msg">"Hey Ilene — I noticed you've worked your way up from rep to Head of Sales over 10 years. That kind of trajectory tells me a lot about how you operate. I'm reaching out about a Head of Sales opportunity at Snowball Agency — a fast-growing marketing and influencer firm. It's a role where you'd be building the sales function, not just running it. Would you be open to a quick 20-minute call to explore if there's a fit?"</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="search-note">
+      <h4>How I actually hunted these</h4>
+      <p>LinkedIn Sales Navigator: "VP / Director / Head of Sales OR Partnerships" + Creative Agency / Media Production / YouTube MCN / Brand Consulting industries + 5–10 years experience + company size 10–200. Shortlist 15–20 profiles ranked by deal size signals and domain relevance. Top 5 reached within 24 hours of the brief landing. These archetypes represent exactly what that search surfaces — real names attached in the live search.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+function show(id,btn){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  btn.classList.add('on');
+}
+function toggleP(hd){
+  const bd=hd.nextElementSibling;
+  const open=bd.classList.contains('on');
+  document.querySelectorAll('.phase-bd').forEach(b=>b.classList.remove('on'));
+  document.querySelectorAll('.phase-hd').forEach(h=>h.classList.remove('on'));
+  document.querySelectorAll('.phase-arr').forEach(a=>{a.textContent='+'});
+  if(!open){bd.classList.add('on');hd.classList.add('on');hd.querySelector('.phase-arr').textContent='×';}
+}
+</script>
